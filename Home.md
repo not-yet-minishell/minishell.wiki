@@ -435,8 +435,9 @@
        - exit 함수 동작 방식  1. 숫자로 아무리 큰 값을 넣어도 실행된다(음수여도 동일).  
                               (long 범위 : -9223372036854775808 ~ 9223372036854775807) 이 범위까지만 숫자로 인식하고 범위를 초과하면 문자로 인식).  
                                ex) bash: exit: 9223372036854775808: numeric argument required.  
+                              - long 범위 안이라면 256으로 나눈 나머지로 exit.  
                            2. 문자를 넣어도 종료된다. (여러개 넣어도 종료됨).  
-                               ex) bash: exit: aaa: numeric argument required.  
+                               ex) bash: exit: aaa: numeric argument required. - 255로 exit.  
                            3. 숫자로 인자를 시작하고 뒤에 다른 인자를 종류 상관없이 여러개 주면 실패한다.   
                                ex) bash: exit: too many arguments.
                            4. exit 명령어 실행 여부와는 상관없이 exit을 출력한다(개행포함)
